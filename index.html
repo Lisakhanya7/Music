@@ -20,6 +20,7 @@
           <button onclick="switchSection('home')">Home</button>
           <button onclick="switchSection('discover')">Search</button>
           <button onclick="switchSection('library')">Library</button>
+          <button onclick="switchSection('upload')">Upload</button>
           <button onclick="switchSection('create-playlist')">Create Playlist</button>
           <button onclick="switchSection('favorites')">Liked Songs</button>
         </div>
@@ -46,6 +47,8 @@
             <button onclick="switchSection('artists')">Artists</button>
             <button onclick="switchSection('genres')">Genres</button>
             <button onclick="switchSection('albums')">Albums</button>
+            <button onclick="switchSection('upload')">Upload</button>
+            <button onclick="switchSection('guidelines')">Guidelines</button>
             <button onclick="switchSection('trending')">Trending</button>
             <button onclick="switchSection('new-releases')">New Releases</button>
             <button onclick="switchSection('favorites')">Favorites</button>
@@ -63,17 +66,18 @@
         </header>
 
         <main class="content">
+          <!-- HOME SECTION -->
           <section id="home" class="section active">
             <div class="hero-panel">
               <span class="eyebrow">Anti-Grid Music Discovery</span>
-              <h1>Explore multiple artists, genres, and releases with smooth navigation.</h1>
-              <p>Instantly preview songs, register/login to upload music, and let visitors download for free.</p>
+              <h1>Upload your songs and music videos from home.</h1>
+              <p>A professional platform for artists to share music and videos. Register securely, upload in multiple formats, and connect with your audience.</p>
             </div>
 
             <div class="status-line">
-              <div class="status-pill">Register with name, surname, email</div>
-              <div class="status-pill">Login with email only</div>
-              <div class="status-pill">One account per email</div>
+              <div class="status-pill">Secure password-based authentication</div>
+              <div class="status-pill">Audio &amp; video upload support</div>
+              <div class="status-pill">Multiple format support</div>
             </div>
 
             <div id="artist-profile-panel" class="profile-card"></div>
@@ -81,7 +85,7 @@
             <div class="home-actions card">
               <div class="profile-form-panel">
                 <h3>Secure Artist Sign In</h3>
-                <p>Register with your name, surname, and email, or login with your email.</p>
+                <p>Register with your name, surname, email, and a secure password. Login with your email and password.</p>
               </div>
             </div>
 
@@ -100,19 +104,21 @@
             <div id="artist-grid" class="artist-grid"></div>
           </section>
 
+          <!-- DISCOVER SECTION -->
           <section id="discover" class="section">
-            <h2>Browse & Discover</h2>
+            <h2>Browse &amp; Discover</h2>
             <div class="discover-grid">
               <button onclick="prepareGenre('Hip-Hop')">Hip-Hop</button>
               <button onclick="prepareGenre('Pop')">Pop</button>
               <button onclick="prepareGenre('Amapiano')">Amapiano</button>
-              <button onclick="prepareGenre('R&B')">R&B</button>
+              <button onclick="prepareGenre('R&B')">R&amp;B</button>
               <button onclick="prepareGenre('Phonk')">Phonk</button>
               <button onclick="prepareGenre('Lo-fi')">Lo-fi</button>
             </div>
             <div id="discover-list" class="result-grid"></div>
           </section>
 
+          <!-- ARTISTS SECTION -->
           <section id="artists" class="section">
             <h2>Artists</h2>
             <div class="artist-table card">
@@ -120,44 +126,134 @@
             </div>
           </section>
 
+          <!-- GENRES SECTION -->
           <section id="genres" class="section">
             <h2>Genres</h2>
             <div class="chip-list">
               <span>Hip-Hop</span>
               <span>Pop</span>
               <span>Amapiano</span>
-              <span>R&B</span>
+              <span>R&amp;B</span>
               <span>Phonk</span>
               <span>Lo-fi</span>
               <span>Electronic</span>
             </div>
           </section>
 
+          <!-- ALBUMS SECTION -->
           <section id="albums" class="section">
             <h2>Albums</h2>
             <div class="album-grid" id="album-list"></div>
           </section>
 
+          <!-- UPLOAD SECTION -->
+          <section id="upload" class="section">
+            <h2>Upload Your Music</h2>
+            <div id="upload-section-content"></div>
+          </section>
+
+          <!-- GUIDELINES SECTION -->
+          <section id="guidelines" class="section">
+            <h2>Upload Guidelines &amp; Support</h2>
+            <div class="guidelines-container">
+              <div class="guideline-card card">
+                <h3>Supported Audio Formats</h3>
+                <div class="format-list">
+                  <span class="format-badge">MP3</span>
+                  <span class="format-badge">WAV</span>
+                  <span class="format-badge">FLAC</span>
+                  <span class="format-badge">AAC</span>
+                  <span class="format-badge">OGG</span>
+                  <span class="format-badge">M4A</span>
+                  <span class="format-badge">WMA</span>
+                </div>
+                <p>Maximum file size: <strong>50 MB</strong> per audio file.</p>
+              </div>
+
+              <div class="guideline-card card">
+                <h3>Supported Video Formats</h3>
+                <div class="format-list">
+                  <span class="format-badge">MP4</span>
+                  <span class="format-badge">WebM</span>
+                  <span class="format-badge">AVI</span>
+                  <span class="format-badge">MKV</span>
+                  <span class="format-badge">MOV</span>
+                  <span class="format-badge">FLV</span>
+                </div>
+                <p>Maximum file size: <strong>200 MB</strong> per video file.</p>
+              </div>
+
+              <div class="guideline-card card">
+                <h3>Content Guidelines</h3>
+                <ul class="guidelines-list">
+                  <li>You must own or have rights to all content you upload.</li>
+                  <li>No copyrighted material without proper licensing.</li>
+                  <li>Content must not contain hate speech or explicit violence.</li>
+                  <li>Include proper metadata (title, genre, description) with your uploads.</li>
+                  <li>Cover art is recommended for better discoverability.</li>
+                </ul>
+              </div>
+
+              <div class="guideline-card card">
+                <h3>Upload Tips</h3>
+                <ul class="guidelines-list">
+                  <li>Use high-quality audio (320kbps MP3 or lossless formats) for best results.</li>
+                  <li>For music videos, 1080p resolution is recommended.</li>
+                  <li>Add a compelling title and description to attract listeners.</li>
+                  <li>Tag your content with the appropriate genre for better discovery.</li>
+                  <li>Upload cover art alongside your tracks for a professional appearance.</li>
+                </ul>
+              </div>
+
+              <div class="guideline-card card">
+                <h3>Account &amp; Security</h3>
+                <ul class="guidelines-list">
+                  <li>Use a strong password (minimum 8 characters, mix of letters and numbers).</li>
+                  <li>One account per email address to prevent duplicates.</li>
+                  <li>Your password is securely hashed and never stored in plain text.</li>
+                  <li>Keep your login credentials private and secure.</li>
+                </ul>
+              </div>
+
+              <div class="guideline-card card">
+                <h3>Need Help?</h3>
+                <p>If you encounter any issues during the upload process:</p>
+                <ul class="guidelines-list">
+                  <li>Ensure your file meets the format and size requirements listed above.</li>
+                  <li>Check your internet connection for large file uploads.</li>
+                  <li>Try a different browser if you experience compatibility issues.</li>
+                  <li>Clear your browser cache if the upload interface seems unresponsive.</li>
+                  <li>Contact our support team for persistent issues.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- TRENDING SECTION -->
           <section id="trending" class="section">
             <h2>Trending</h2>
             <div class="list-cards" id="trending-list"></div>
           </section>
 
+          <!-- NEW RELEASES SECTION -->
           <section id="new-releases" class="section">
             <h2>New Releases</h2>
             <div class="list-cards" id="releases-list"></div>
           </section>
 
+          <!-- FAVORITES SECTION -->
           <section id="favorites" class="section">
             <h2>Favorites</h2>
             <div class="list-cards" id="favorite-list"></div>
           </section>
 
+          <!-- PLAYLISTS SECTION -->
           <section id="playlists" class="section">
             <h2>Playlists</h2>
             <div class="list-cards" id="playlist-list"></div>
           </section>
 
+          <!-- PROFILE SECTION -->
           <section id="profile" class="section">
             <h2>Your Profile</h2>
             <div class="profile-container card">
@@ -165,6 +261,7 @@
             </div>
           </section>
 
+          <!-- ARTIST DETAIL SECTION -->
           <section id="artist-detail" class="section">
             <h2 id="detail-title">Artist Detail</h2>
             <div class="tab-bar" id="artist-tabs"></div>
@@ -177,8 +274,8 @@
     <nav class="mobile-nav">
       <button onclick="switchSection('home')">🏠</button>
       <button onclick="switchSection('discover')">🔍</button>
+      <button onclick="switchSection('upload')">⬆️</button>
       <button onclick="switchSection('library')">📚</button>
-      <button onclick="switchSection('playlists')">🎶</button>
       <button onclick="switchSection('profile')">👤</button>
     </nav>
   </div>
