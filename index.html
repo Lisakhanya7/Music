@@ -1,285 +1,473 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Music Label Hub</title>
+  <meta name="description" content="Stream, discover, and download music for free. A premium music platform for listeners and verified artists." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>Vibe — Music Streaming Platform</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="page-shell">
-    <video class="background-video" autoplay muted loop playsinline>
-      <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
-    </video>
-    <div class="background-overlay"></div>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="url(#grad)" stroke-width="3"/><path d="M20 16v16l12-8z" fill="url(#grad)"/><defs><linearGradient id="grad" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg>
+      </div>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+  </div>
 
-    <div class="app-frame">
-      <aside class="sidebar">
-        <div class="sidebar-brand">Music Label Hub</div>
-        <div class="sidebar-nav">
-          <button onclick="switchSection('home')">Home</button>
-          <button onclick="switchSection('discover')">Search</button>
-          <button onclick="switchSection('library')">Library</button>
-          <button onclick="switchSection('upload')">Upload</button>
-          <button onclick="switchSection('create-playlist')">Create Playlist</button>
-          <button onclick="switchSection('favorites')">Liked Songs</button>
+  <!-- App Shell -->
+  <div id="app" class="app">
+    <!-- Animated Background -->
+    <div class="bg-animation">
+      <div class="bg-orb bg-orb-1"></div>
+      <div class="bg-orb bg-orb-2"></div>
+      <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2"/><path d="M13 11v10l8-5z" fill="currentColor"/></svg>
+          <span class="brand-name">Vibe</span>
         </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
 
-        <div class="sidebar-section">
-          <h4>Playlists</h4>
-          <button onclick="switchSection('playlists')">Daily Vibes</button>
-          <button onclick="switchSection('playlists')">Late Night</button>
-          <button onclick="switchSection('playlists')">Studio Session</button>
-        </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="home" onclick="navigate('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-section="discover" onclick="navigate('discover')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span>Discover</span>
+        </button>
+        <button class="nav-item" data-section="trending" onclick="navigate('trending')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span>Trending</span>
+        </button>
+        <button class="nav-item" data-section="genres" onclick="navigate('genres')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Genres</span>
+        </button>
+        <button class="nav-item" data-section="library" onclick="navigate('library')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+          <span>Library</span>
+        </button>
+      </nav>
 
-        <div class="sidebar-section">
-          <h4>Recently Played</h4>
-          <div class="recent-item">Lo-fi Dreamer</div>
-          <div class="recent-item">Phonk Master</div>
-        </div>
-      </aside>
+      <div class="sidebar-divider"></div>
 
-      <div class="main-area">
-        <header class="topbar">
-          <nav class="primary-nav">
-            <button onclick="switchSection('home')">Home</button>
-            <button onclick="switchSection('discover')">Browse</button>
-            <button onclick="switchSection('artists')">Artists</button>
-            <button onclick="switchSection('genres')">Genres</button>
-            <button onclick="switchSection('albums')">Albums</button>
-            <button onclick="switchSection('upload')">Upload</button>
-            <button onclick="switchSection('guidelines')">Guidelines</button>
-            <button onclick="switchSection('trending')">Trending</button>
-            <button onclick="switchSection('new-releases')">New Releases</button>
-            <button onclick="switchSection('favorites')">Favorites</button>
-            <button onclick="switchSection('playlists')">Playlists</button>
-            <button onclick="switchSection('profile')">Profile</button>
-          </nav>
+      <div class="sidebar-section">
+        <h4 class="sidebar-title">Your Playlists</h4>
+        <div id="sidebar-playlists" class="sidebar-playlists"></div>
+        <button class="create-playlist-btn" onclick="createPlaylist()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>New Playlist</span>
+        </button>
+      </div>
 
-          <div class="topbar-actions">
-            <div class="search-group">
-              <input id="global-search" type="search" placeholder="Search artists, genres, albums..." />
-              <button onclick="performSearch()">Search</button>
-            </div>
-            <button class="icon-button" onclick="showNotification()">🔔</button>
+      <div class="sidebar-section">
+        <h4 class="sidebar-title">Recently Played</h4>
+        <div id="sidebar-recent" class="sidebar-recent"></div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+          </button>
+          <div class="nav-arrows">
+            <button onclick="historyBack()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button onclick="historyForward()" aria-label="Forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
           </div>
-        </header>
+        </div>
 
-        <main class="content">
-          <!-- HOME SECTION -->
-          <section id="home" class="section active">
-            <div class="hero-panel">
-              <span class="eyebrow">Anti-Grid Music Discovery</span>
-              <h1>Upload your songs and music videos from home.</h1>
-              <p>A professional platform for artists to share music and videos. Register securely, upload in multiple formats, and connect with your audience.</p>
+        <div class="topbar-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="global-search" type="search" placeholder="Search songs, artists, albums, playlists..." oninput="handleSearch(this.value)" />
+        </div>
+
+        <div class="topbar-right">
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <button class="notification-btn" onclick="showNotifications()" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="notification-badge" id="notif-badge">3</span>
+          </button>
+          <div class="user-menu" onclick="toggleUserMenu()">
+            <div class="user-avatar" id="user-avatar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
+          </div>
+        </div>
+      </header>
 
-            <div class="status-line">
-              <div class="status-pill">Secure password-based authentication</div>
-              <div class="status-pill">Audio &amp; video upload support</div>
-              <div class="status-pill">Multiple format support</div>
-            </div>
+      <!-- User Menu Dropdown -->
+      <div id="user-menu-dropdown" class="user-dropdown hidden">
+        <div id="user-menu-content"></div>
+      </div>
 
-            <div id="artist-profile-panel" class="profile-card"></div>
+      <!-- Notification Panel -->
+      <div id="notification-panel" class="notification-panel hidden">
+        <div class="notif-header"><h3>Notifications</h3><button onclick="clearNotifications()">Clear all</button></div>
+        <div id="notif-list" class="notif-list"></div>
+      </div>
 
-            <div class="home-actions card">
-              <div class="profile-form-panel">
-                <h3>Secure Artist Sign In</h3>
-                <p>Register with your name, surname, email, and a secure password. Login with your email and password.</p>
+      <!-- Main Content Area -->
+      <main id="main-content" class="main-content">
+        <!-- HOME -->
+        <section id="page-home" class="page active">
+          <div class="hero">
+            <div class="hero-content">
+              <span class="hero-badge">Free Music Streaming</span>
+              <h1 class="hero-title">Discover. Stream. <span class="gradient-text">Download.</span></h1>
+              <p class="hero-subtitle">Millions of songs from verified artists. Stream free, download free, enjoy forever.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary btn-lg" onclick="navigate('discover')">Start Listening</button>
+                <button class="btn btn-glass btn-lg" onclick="navigate('artist-register')">Join as Artist</button>
+              </div>
+              <div class="hero-stats">
+                <div class="stat"><span class="stat-num">2.5M+</span><span class="stat-label">Songs</span></div>
+                <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Artists</span></div>
+                <div class="stat"><span class="stat-num">10M+</span><span class="stat-label">Listeners</span></div>
               </div>
             </div>
+          </div>
 
-            <div class="section-grid">
-              <div class="preview-panel card">
-                <h3>Featured artists</h3>
-                <p>Click an artist card below to instant preview their sound and change the site vibe.</p>
+          <div class="section-header"><h2>Featured Artists</h2><button class="see-all" onclick="navigate('artists')">See All</button></div>
+          <div id="featured-artists" class="card-row"></div>
+
+          <div class="section-header"><h2>Trending Now</h2><button class="see-all" onclick="navigate('trending')">See All</button></div>
+          <div id="trending-tracks" class="track-list"></div>
+
+          <div class="section-header"><h2>New Releases</h2><button class="see-all" onclick="navigate('new-releases')">See All</button></div>
+          <div id="new-releases" class="card-row"></div>
+
+          <div class="section-header"><h2>Popular Playlists</h2><button class="see-all" onclick="navigate('playlists')">See All</button></div>
+          <div id="popular-playlists" class="card-row"></div>
+
+          <div class="section-header"><h2>Browse by Mood</h2></div>
+          <div id="mood-cards" class="mood-grid"></div>
+        </section>
+
+        <!-- DISCOVER -->
+        <section id="page-discover" class="page">
+          <h1 class="page-title">Discover</h1>
+          <div class="search-filters">
+            <button class="filter-chip active" data-filter="all" onclick="setFilter('all')">All</button>
+            <button class="filter-chip" data-filter="songs" onclick="setFilter('songs')">Songs</button>
+            <button class="filter-chip" data-filter="artists" onclick="setFilter('artists')">Artists</button>
+            <button class="filter-chip" data-filter="albums" onclick="setFilter('albums')">Albums</button>
+            <button class="filter-chip" data-filter="playlists" onclick="setFilter('playlists')">Playlists</button>
+          </div>
+          <div id="search-results" class="search-results"></div>
+          <div id="discover-content">
+            <div class="section-header"><h2>Recommended For You</h2></div>
+            <div id="recommended-tracks" class="track-list"></div>
+            <div class="section-header"><h2>Popular Genres</h2></div>
+            <div id="genre-grid" class="genre-grid"></div>
+          </div>
+        </section>
+
+        <!-- TRENDING -->
+        <section id="page-trending" class="page">
+          <h1 class="page-title">Trending Charts</h1>
+          <div class="chart-tabs">
+            <button class="chart-tab active" onclick="switchChart('global')">Global Top 50</button>
+            <button class="chart-tab" onclick="switchChart('weekly')">This Week</button>
+            <button class="chart-tab" onclick="switchChart('viral')">Viral</button>
+          </div>
+          <div id="chart-list" class="chart-list"></div>
+        </section>
+
+        <!-- GENRES -->
+        <section id="page-genres" class="page">
+          <h1 class="page-title">Browse Genres</h1>
+          <div id="genres-grid" class="genres-page-grid"></div>
+        </section>
+
+        <!-- LIBRARY -->
+        <section id="page-library" class="page">
+          <h1 class="page-title">Your Library</h1>
+          <div class="library-tabs">
+            <button class="lib-tab active" onclick="switchLibTab('playlists')">Playlists</button>
+            <button class="lib-tab" onclick="switchLibTab('liked')">Liked Songs</button>
+            <button class="lib-tab" onclick="switchLibTab('downloads')">Downloads</button>
+            <button class="lib-tab" onclick="switchLibTab('following')">Following</button>
+            <button class="lib-tab" onclick="switchLibTab('history')">History</button>
+          </div>
+          <div id="library-content" class="library-content"></div>
+        </section>
+
+        <!-- PLAYLISTS -->
+        <section id="page-playlists" class="page">
+          <h1 class="page-title">Playlists</h1>
+          <div id="playlists-grid" class="playlists-grid"></div>
+        </section>
+
+        <!-- PLAYLIST DETAIL -->
+        <section id="page-playlist-detail" class="page">
+          <div id="playlist-detail-content"></div>
+        </section>
+
+        <!-- ARTIST PROFILE -->
+        <section id="page-artist-profile" class="page">
+          <div id="artist-profile-content"></div>
+        </section>
+
+        <!-- ARTISTS LIST -->
+        <section id="page-artists" class="page">
+          <h1 class="page-title">Artists</h1>
+          <div id="artists-grid" class="artists-grid"></div>
+        </section>
+
+        <!-- NEW RELEASES -->
+        <section id="page-new-releases" class="page">
+          <h1 class="page-title">New Releases</h1>
+          <div id="new-releases-page" class="card-row wrap"></div>
+        </section>
+
+        <!-- ALBUM DETAIL -->
+        <section id="page-album-detail" class="page">
+          <div id="album-detail-content"></div>
+        </section>
+
+        <!-- ARTIST REGISTRATION -->
+        <section id="page-artist-register" class="page">
+          <div class="auth-container">
+            <div class="auth-card glass">
+              <div class="auth-header">
+                <h1>Become a Verified Artist</h1>
+                <p>Join thousands of creators sharing their music with the world</p>
               </div>
+              <div id="artist-register-form"></div>
+            </div>
+          </div>
+        </section>
 
-              <div class="genre-nav card">
-                <h3>Explore Genres</h3>
-                <div class="genre-buttons" id="genre-buttons"></div>
+        <!-- ARTIST DASHBOARD -->
+        <section id="page-artist-dashboard" class="page">
+          <div id="artist-dashboard-content"></div>
+        </section>
+
+        <!-- ADMIN DASHBOARD -->
+        <section id="page-admin" class="page">
+          <div id="admin-dashboard-content"></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="page-about" class="page">
+          <div class="static-page">
+            <h1>About Vibe</h1>
+            <p class="lead">Vibe is a free music streaming and download platform that connects listeners with verified artists from around the world.</p>
+            <div class="about-features">
+              <div class="about-card glass"><h3>Free Forever</h3><p>Stream and download unlimited music at no cost. No subscriptions, no hidden fees.</p></div>
+              <div class="about-card glass"><h3>Artist-First</h3><p>We empower artists with tools to upload, manage, and grow their audience.</p></div>
+              <div class="about-card glass"><h3>High Quality</h3><p>Premium audio quality with support for multiple formats including FLAC and WAV.</p></div>
+              <div class="about-card glass"><h3>Secure</h3><p>OTP-verified artist accounts, encrypted sessions, and content protection.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="page-contact" class="page">
+          <div class="static-page">
+            <h1>Contact Us</h1>
+            <div class="contact-grid">
+              <div class="contact-form glass">
+                <h3>Send a Message</h3>
+                <form onsubmit="submitContact(event)">
+                  <input type="text" placeholder="Your Name" required />
+                  <input type="email" placeholder="Your Email" required />
+                  <select><option>General Inquiry</option><option>Artist Support</option><option>Technical Issue</option><option>Report Content</option></select>
+                  <textarea placeholder="Your Message" rows="5" required></textarea>
+                  <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+              </div>
+              <div class="contact-info">
+                <div class="info-card glass"><h4>Email</h4><p>support@vibe.music</p></div>
+                <div class="info-card glass"><h4>Social</h4><p>@vibemusic on all platforms</p></div>
+                <div class="info-card glass"><h4>Hours</h4><p>24/7 Support Available</p></div>
               </div>
             </div>
+          </div>
+        </section>
 
-            <div id="artist-grid" class="artist-grid"></div>
-          </section>
+        <!-- PRIVACY -->
+        <section id="page-privacy" class="page">
+          <div class="static-page legal">
+            <h1>Privacy Policy</h1>
+            <p class="updated">Last updated: June 2026</p>
+            <h3>Information We Collect</h3><p>We collect information you provide directly, such as account details, listening history, and preferences to personalize your experience.</p>
+            <h3>How We Use Your Information</h3><p>Your data is used to provide and improve our service, personalize recommendations, and communicate with you about your account.</p>
+            <h3>Data Security</h3><p>We implement industry-standard security measures including encryption, secure sessions, and regular security audits.</p>
+            <h3>Your Rights</h3><p>You can access, update, or delete your personal information at any time through your account settings.</p>
+          </div>
+        </section>
 
-          <!-- DISCOVER SECTION -->
-          <section id="discover" class="section">
-            <h2>Browse &amp; Discover</h2>
-            <div class="discover-grid">
-              <button onclick="prepareGenre('Hip-Hop')">Hip-Hop</button>
-              <button onclick="prepareGenre('Pop')">Pop</button>
-              <button onclick="prepareGenre('Amapiano')">Amapiano</button>
-              <button onclick="prepareGenre('R&B')">R&amp;B</button>
-              <button onclick="prepareGenre('Phonk')">Phonk</button>
-              <button onclick="prepareGenre('Lo-fi')">Lo-fi</button>
+        <!-- TERMS -->
+        <section id="page-terms" class="page">
+          <div class="static-page legal">
+            <h1>Terms of Service</h1>
+            <p class="updated">Last updated: June 2026</p>
+            <h3>Acceptance of Terms</h3><p>By using Vibe, you agree to these terms. If you disagree, please do not use our platform.</p>
+            <h3>User Accounts</h3><p>You are responsible for maintaining the security of your account. Artists must complete verification to access upload features.</p>
+            <h3>Content Policy</h3><p>Artists retain ownership of their content. By uploading, you grant Vibe a license to stream and distribute your music on the platform.</p>
+            <h3>Prohibited Content</h3><p>Content that infringes copyright, promotes violence, or violates any applicable laws is strictly prohibited.</p>
+          </div>
+        </section>
+
+        <!-- HELP -->
+        <section id="page-help" class="page">
+          <div class="static-page">
+            <h1>Help Center</h1>
+            <div class="help-search">
+              <input type="search" placeholder="Search for help..." />
             </div>
-            <div id="discover-list" class="result-grid"></div>
-          </section>
-
-          <!-- ARTISTS SECTION -->
-          <section id="artists" class="section">
-            <h2>Artists</h2>
-            <div class="artist-table card">
-              <div class="artist-grid" id="artists-list"></div>
+            <div class="faq-grid">
+              <details class="faq-item glass"><summary>How do I create an account?</summary><p>Click the user icon in the top right and select "Sign Up". Fill in your details and you're ready to stream!</p></details>
+              <details class="faq-item glass"><summary>How do I become a verified artist?</summary><p>Click "Join as Artist" and complete the registration process. You'll receive an OTP to verify your identity. Once approved by our team, you'll have access to the artist dashboard.</p></details>
+              <details class="faq-item glass"><summary>Can I download music for free?</summary><p>Yes! If an artist has enabled downloads for their tracks, you can download them for free in high quality.</p></details>
+              <details class="faq-item glass"><summary>How do I upload music as an artist?</summary><p>Once verified, access your Artist Dashboard and use the Upload Center to add songs, albums, and music videos.</p></details>
+              <details class="faq-item glass"><summary>What audio formats are supported?</summary><p>We support MP3, WAV, FLAC, AAC, OGG, and M4A for uploads. Downloads are available in the format uploaded by the artist.</p></details>
+              <details class="faq-item glass"><summary>How do I report content?</summary><p>Use the three-dot menu on any track or profile to report content that violates our guidelines.</p></details>
             </div>
-          </section>
+          </div>
+        </section>
+      </main>
 
-          <!-- GENRES SECTION -->
-          <section id="genres" class="section">
-            <h2>Genres</h2>
-            <div class="chip-list">
-              <span>Hip-Hop</span>
-              <span>Pop</span>
-              <span>Amapiano</span>
-              <span>R&amp;B</span>
-              <span>Phonk</span>
-              <span>Lo-fi</span>
-              <span>Electronic</span>
+      <!-- Music Player Bar -->
+      <div id="player-bar" class="player-bar">
+        <div class="player-track-info">
+          <div class="player-artwork" id="player-artwork"></div>
+          <div class="player-meta">
+            <span class="player-title" id="player-title">Not Playing</span>
+            <span class="player-artist" id="player-artist">—</span>
+          </div>
+          <button class="player-like-btn" id="player-like-btn" onclick="toggleLikeCurrentTrack()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </button>
+        </div>
+
+        <div class="player-controls">
+          <div class="player-buttons">
+            <button class="ctrl-btn" id="shuffle-btn" onclick="toggleShuffle()" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></button>
+            <button class="ctrl-btn" onclick="playPrev()" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+            <button class="ctrl-btn play-btn" id="play-btn" onclick="togglePlay()" aria-label="Play">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button class="ctrl-btn" onclick="playNext()" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+            <button class="ctrl-btn" id="repeat-btn" onclick="toggleRepeat()" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></button>
+          </div>
+          <div class="player-progress">
+            <span class="time-current" id="time-current">0:00</span>
+            <div class="progress-bar" id="progress-bar" onclick="seekTrack(event)">
+              <div class="progress-fill" id="progress-fill"></div>
+              <div class="progress-thumb" id="progress-thumb"></div>
             </div>
-          </section>
+            <span class="time-total" id="time-total">0:00</span>
+          </div>
+        </div>
 
-          <!-- ALBUMS SECTION -->
-          <section id="albums" class="section">
-            <h2>Albums</h2>
-            <div class="album-grid" id="album-list"></div>
-          </section>
-
-          <!-- UPLOAD SECTION -->
-          <section id="upload" class="section">
-            <h2>Upload Your Music</h2>
-            <div id="upload-section-content"></div>
-          </section>
-
-          <!-- GUIDELINES SECTION -->
-          <section id="guidelines" class="section">
-            <h2>Upload Guidelines &amp; Support</h2>
-            <div class="guidelines-container">
-              <div class="guideline-card card">
-                <h3>Supported Audio Formats</h3>
-                <div class="format-list">
-                  <span class="format-badge">MP3</span>
-                  <span class="format-badge">WAV</span>
-                  <span class="format-badge">FLAC</span>
-                  <span class="format-badge">AAC</span>
-                  <span class="format-badge">OGG</span>
-                  <span class="format-badge">M4A</span>
-                  <span class="format-badge">WMA</span>
-                </div>
-                <p>Maximum file size: <strong>50 MB</strong> per audio file.</p>
-              </div>
-
-              <div class="guideline-card card">
-                <h3>Supported Video Formats</h3>
-                <div class="format-list">
-                  <span class="format-badge">MP4</span>
-                  <span class="format-badge">WebM</span>
-                  <span class="format-badge">AVI</span>
-                  <span class="format-badge">MKV</span>
-                  <span class="format-badge">MOV</span>
-                  <span class="format-badge">FLV</span>
-                </div>
-                <p>Maximum file size: <strong>200 MB</strong> per video file.</p>
-              </div>
-
-              <div class="guideline-card card">
-                <h3>Content Guidelines</h3>
-                <ul class="guidelines-list">
-                  <li>You must own or have rights to all content you upload.</li>
-                  <li>No copyrighted material without proper licensing.</li>
-                  <li>Content must not contain hate speech or explicit violence.</li>
-                  <li>Include proper metadata (title, genre, description) with your uploads.</li>
-                  <li>Cover art is recommended for better discoverability.</li>
-                </ul>
-              </div>
-
-              <div class="guideline-card card">
-                <h3>Upload Tips</h3>
-                <ul class="guidelines-list">
-                  <li>Use high-quality audio (320kbps MP3 or lossless formats) for best results.</li>
-                  <li>For music videos, 1080p resolution is recommended.</li>
-                  <li>Add a compelling title and description to attract listeners.</li>
-                  <li>Tag your content with the appropriate genre for better discovery.</li>
-                  <li>Upload cover art alongside your tracks for a professional appearance.</li>
-                </ul>
-              </div>
-
-              <div class="guideline-card card">
-                <h3>Account &amp; Security</h3>
-                <ul class="guidelines-list">
-                  <li>Use a strong password (minimum 8 characters, mix of letters and numbers).</li>
-                  <li>One account per email address to prevent duplicates.</li>
-                  <li>Your password is securely hashed and never stored in plain text.</li>
-                  <li>Keep your login credentials private and secure.</li>
-                </ul>
-              </div>
-
-              <div class="guideline-card card">
-                <h3>Need Help?</h3>
-                <p>If you encounter any issues during the upload process:</p>
-                <ul class="guidelines-list">
-                  <li>Ensure your file meets the format and size requirements listed above.</li>
-                  <li>Check your internet connection for large file uploads.</li>
-                  <li>Try a different browser if you experience compatibility issues.</li>
-                  <li>Clear your browser cache if the upload interface seems unresponsive.</li>
-                  <li>Contact our support team for persistent issues.</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <!-- TRENDING SECTION -->
-          <section id="trending" class="section">
-            <h2>Trending</h2>
-            <div class="list-cards" id="trending-list"></div>
-          </section>
-
-          <!-- NEW RELEASES SECTION -->
-          <section id="new-releases" class="section">
-            <h2>New Releases</h2>
-            <div class="list-cards" id="releases-list"></div>
-          </section>
-
-          <!-- FAVORITES SECTION -->
-          <section id="favorites" class="section">
-            <h2>Favorites</h2>
-            <div class="list-cards" id="favorite-list"></div>
-          </section>
-
-          <!-- PLAYLISTS SECTION -->
-          <section id="playlists" class="section">
-            <h2>Playlists</h2>
-            <div class="list-cards" id="playlist-list"></div>
-          </section>
-
-          <!-- PROFILE SECTION -->
-          <section id="profile" class="section">
-            <h2>Your Profile</h2>
-            <div class="profile-container card">
-              <div id="profile-content"></div>
-            </div>
-          </section>
-
-          <!-- ARTIST DETAIL SECTION -->
-          <section id="artist-detail" class="section">
-            <h2 id="detail-title">Artist Detail</h2>
-            <div class="tab-bar" id="artist-tabs"></div>
-            <div class="tab-content" id="artist-tab-content"></div>
-          </section>
-        </main>
+        <div class="player-extras">
+          <button class="ctrl-btn" onclick="toggleLyrics()" aria-label="Lyrics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h12M4 14h16M4 18h8"/></svg></button>
+          <button class="ctrl-btn" onclick="toggleQueue()" aria-label="Queue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></button>
+          <div class="volume-control">
+            <button class="ctrl-btn" onclick="toggleMute()" aria-label="Volume"><svg id="volume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.08"/></svg></button>
+            <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="80" oninput="setVolume(this.value)" />
+          </div>
+          <button class="ctrl-btn" onclick="toggleFullPlayer()" aria-label="Expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+        </div>
       </div>
     </div>
 
-    <nav class="mobile-nav">
-      <button onclick="switchSection('home')">🏠</button>
-      <button onclick="switchSection('discover')">🔍</button>
-      <button onclick="switchSection('upload')">⬆️</button>
-      <button onclick="switchSection('library')">📚</button>
-      <button onclick="switchSection('profile')">👤</button>
-    </nav>
+    <!-- Full Screen Player -->
+    <div id="full-player" class="full-player hidden">
+      <button class="full-player-close" onclick="toggleFullPlayer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+      <div class="full-player-bg" id="full-player-bg"></div>
+      <div class="full-player-content">
+        <div class="full-player-artwork" id="full-player-artwork"></div>
+        <div class="full-player-info">
+          <h2 id="full-player-title">Not Playing</h2>
+          <p id="full-player-artist">—</p>
+        </div>
+        <div class="full-player-progress">
+          <div class="progress-bar large" onclick="seekTrack(event)"><div class="progress-fill" id="full-progress-fill"></div></div>
+          <div class="time-labels"><span id="full-time-current">0:00</span><span id="full-time-total">0:00</span></div>
+        </div>
+        <div class="full-player-controls">
+          <button class="ctrl-btn" onclick="toggleShuffle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></button>
+          <button class="ctrl-btn" onclick="playPrev()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+          <button class="ctrl-btn play-btn large" onclick="togglePlay()"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+          <button class="ctrl-btn" onclick="playNext()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+          <button class="ctrl-btn" onclick="toggleRepeat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></button>
+        </div>
+        <div id="lyrics-panel" class="lyrics-panel hidden">
+          <h3>Lyrics</h3>
+          <div id="lyrics-content" class="lyrics-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Queue Panel -->
+    <div id="queue-panel" class="queue-panel hidden">
+      <div class="queue-header"><h3>Queue</h3><button onclick="clearQueue()">Clear</button><button onclick="toggleQueue()">×</button></div>
+      <div id="queue-list" class="queue-list"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
   </div>
 
+  <!-- Footer (inside pages) -->
+  <footer class="app-footer" id="app-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#" onclick="navigate('about')">About</a>
+        <a href="#" onclick="navigate('contact')">Contact</a>
+        <a href="#" onclick="navigate('help')">Help Center</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#" onclick="navigate('privacy')">Privacy Policy</a>
+        <a href="#" onclick="navigate('terms')">Terms of Service</a>
+      </div>
+      <div class="footer-col">
+        <h4>Artists</h4>
+        <a href="#" onclick="navigate('artist-register')">Join as Artist</a>
+        <a href="#" onclick="navigate('help')">Artist Resources</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <div class="social-links">
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+        </div>
+        <p class="copyright">© 2026 Vibe Music. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <audio id="audio-element" preload="metadata"></audio>
   <script src="script.js"></script>
 </body>
 </html>
